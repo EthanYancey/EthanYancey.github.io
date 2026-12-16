@@ -665,6 +665,11 @@ body {
 .yilia-media-status[data-state="error"] { color: #a24742; }
 .yilia-media-status[data-state="warning"] { color: #8b6a20; }
 .yilia-media-status[data-state="auth"] { color: #526b7d; font-weight: 600; }
+.yilia-media-status a {
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 2px;
+}
 .yilia-media-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));

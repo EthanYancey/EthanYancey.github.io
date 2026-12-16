@@ -596,6 +596,7 @@ import * as SveltiaModule from './vendor/sveltia-cms-0.261.0/npm/index.js';
   }
 
   var MEDIA_API = 'https://auth.aiyancey.com/media';
+  var MEDIA_APP_INSTALL_URL = 'https://github.com/apps/yancey-blog-editor/installations/new';
   var MEDIA_MAX_BYTES = 10 * 1024 * 1024;
   var MEDIA_MAX_DIMENSION = 4096;
   var mediaState = {
@@ -708,11 +709,35 @@ import * as SveltiaModule from './vendor/sveltia-cms-0.261.0/npm/index.js';
     } : null;
   }
 
-  function setMediaStatus(message, state) {
+  function setMediaStatus(message, state, action) {
     var elements = mediaLibraryElements();
     if (!elements) return;
-    elements.status.textContent = message;
+    elements.status.replaceChildren(document.createTextNode(message));
+    if (action && action.href) {
+      var link = document.createElement('a');
+      link.href = action.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = action.label || '打开 GitHub App 安装页';
+      elements.status.append(' ', link);
+    }
     elements.status.dataset.state = state || '';
+  }
+
+  function setMediaRepositoryAccessError(error) {
+    var writeDenied = error.code === 'MEDIA_REPOSITORY_WRITE_UNAVAILABLE';
+    var message = writeDenied
+      ? 'Yancey Blog Editor 没有 imagesforblogs 写入权限。请安装或更新 GitHub App，然后退出并重新登录。'
+      : 'Yancey Blog Editor 没有 imagesforblogs 读取权限。请安装或更新 GitHub App，然后重新刷新。';
+    setMediaStatus(message, 'error', {
+      href: error.installUrl || MEDIA_APP_INSTALL_URL,
+      label: '打开 GitHub App 安装页'
+    });
+  }
+
+  function isMediaRepositoryAccessError(error) {
+    return error.code === 'MEDIA_REPOSITORY_READ_UNAVAILABLE'
+      || error.code === 'MEDIA_REPOSITORY_WRITE_UNAVAILABLE';
   }
 
   function renderMediaItems() {
@@ -879,6 +904,7 @@ import * as SveltiaModule from './vendor/sveltia-cms-0.261.0/npm/index.js';
         var requestError = new Error(payload.error || ('HTTP ' + response.status));
         requestError.status = response.status;
         requestError.code = payload.code || '';
+        requestError.installUrl = payload.installUrl || '';
         throw requestError;
       }
       mediaState.authRequired = false;
@@ -890,6 +916,12 @@ import * as SveltiaModule from './vendor/sveltia-cms-0.261.0/npm/index.js';
       if (error.status === 401 || /AUTH_(?:REQUIRED|EXPIRED)/.test(error.code)) {
         mediaState.authRequired = true;
         setMediaStatus('需要登录后读取 imagesforblogs', 'auth');
+        renderMediaItems();
+        return;
+      }
+      if (isMediaRepositoryAccessError(error)) {
+        mediaState.authRequired = false;
+        setMediaRepositoryAccessError(error);
         renderMediaItems();
         return;
       }
@@ -937,6 +969,7 @@ import * as SveltiaModule from './vendor/sveltia-cms-0.261.0/npm/index.js';
           var uploadError = new Error(payload.error || ('HTTP ' + response.status));
           uploadError.status = response.status;
           uploadError.code = payload.code || '';
+          uploadError.installUrl = payload.installUrl || '';
           throw uploadError;
         }
       } catch (error) {
@@ -945,6 +978,10 @@ import * as SveltiaModule from './vendor/sveltia-cms-0.261.0/npm/index.js';
           mediaState.items = [];
           setMediaStatus('登录已失效，请重新登录后继续上传', 'auth');
           renderMediaItems();
+          return;
+        }
+        if (isMediaRepositoryAccessError(error)) {
+          setMediaRepositoryAccessError(error);
           return;
         }
         failures.push(originalFile.name + '：' + error.message);
@@ -976,6 +1013,7 @@ import * as SveltiaModule from './vendor/sveltia-cms-0.261.0/npm/index.js';
         var deleteError = new Error(payload.error || ('HTTP ' + response.status));
         deleteError.status = response.status;
         deleteError.code = payload.code || '';
+        deleteError.installUrl = payload.installUrl || '';
         throw deleteError;
       }
       mediaState.items = (mediaState.items || []).filter(function (entry) {
@@ -989,6 +1027,11 @@ import * as SveltiaModule from './vendor/sveltia-cms-0.261.0/npm/index.js';
         mediaState.items = [];
         setMediaStatus('登录已失效，请重新登录后继续操作', 'auth');
         renderMediaItems();
+        return;
+      }
+      if (isMediaRepositoryAccessError(error)) {
+        setMediaRepositoryAccessError(error);
+        button.disabled = false;
         return;
       }
       setMediaStatus('删除失败：' + error.message, 'error');
