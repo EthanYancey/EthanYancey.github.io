@@ -1211,7 +1211,7 @@ body {
   height: 92px;
   border-radius: 50%;
   object-fit: cover;
-  content: url("https://cdn.jsdelivr.net/gh/YanCeyMichael/imagesforblogs@main/images/avatar-yancey-cat.jpg");
+  content: url("https://cdn.jsdelivr.net/gh/EthanYancey/imagesforblogs@main/images/avatar-yancey-cat.jpg");
 }
 #nc-root .container:has(> .inner > .logo) h1 {
   margin: 0;

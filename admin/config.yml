@@ -2,7 +2,7 @@
 # GitHub App 登录由 Cloudflare Worker 处理；此文件不得放 Client Secret、私钥或 PAT。
 backend:
   name: github
-  repo: YanCeyMichael/YanCeyBlog-Source
+  repo: EthanYancey/YanCeyBlog-Source
   branch: main
   base_url: https://auth.aiyancey.com
   auth_endpoint: auth
