@@ -377,6 +377,115 @@
             
   
     
+<article id="post-把Agent的忙碌变成看得见的进度" class="article article-type-post  article-index article-has-media" itemscope itemprop="blogPost">
+  <div class="article-inner">
+    
+      <header class="article-header">
+        <div class="article-title-row">
+          
+  
+    <h2 itemprop="name">
+      <a class="article-title" href="/2026/12/20/%E6%8A%8AAgent%E7%9A%84%E5%BF%99%E7%A2%8C%E5%8F%98%E6%88%90%E7%9C%8B%E5%BE%97%E8%A7%81%E7%9A%84%E8%BF%9B%E5%BA%A6/">把Agent的忙碌变成看得见的进度：Gantt Dashboard 从构想到 v3.0.0</a>
+    </h2>
+  
+
+
+          <div class="article-meta-group">
+            
+            <a href="/2026/12/20/%E6%8A%8AAgent%E7%9A%84%E5%BF%99%E7%A2%8C%E5%8F%98%E6%88%90%E7%9C%8B%E5%BE%97%E8%A7%81%E7%9A%84%E8%BF%9B%E5%BA%A6/" class="archive-article-date">
+  	<time datetime="2026-12-20T06:20:00.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2026-12-20</time>
+</a>
+            
+            <div class="article-admin-meta">
+              <button class="site-admin-edit" type="button" data-site-admin-edit hidden data-slug="把Agent的忙碌变成看得见的进度" aria-label="编辑文章：把Agent的忙碌变成看得见的进度：Gantt Dashboard 从构想到 v3.0.0">编辑文章</button>
+            </div>
+          </div>
+        </div>
+      </header>
+    
+    <div class="article-entry" itemprop="articleBody">
+      
+        
+          <div class="list-entry-layout">
+            <div class="list-entry-copy">
+              <p>最近一段时间，我一直在用 Codex、DeepSeek 这类 AI Agent 做项目。它们写代码越来越快，能连续执行很长时间，也能一次改很多文件。但用久了以后，我发现自己仍然会反复问几个很朴素的问题：</p>
+<p><strong>现在做到哪了？还剩什么？为什么这里卡住了？什么时候能完成？</strong></p>
+<p>这些问题的答案通常散落在聊天记录、终端日志、提交历史、待办文档和自己的记忆里。Agent 很忙，项目却不一定变得更清楚。于是我做了 <strong>Gantt Dashboard</strong>：它不是一个把任务画成横条的在线工具，而是想让 AI Agent 的工作变成一份有目标、有证据、有时间感，也能审慎分享的项目进度说明。</p>
+<p>从 12 月 15 日写下第一份规格，到 12 月 20 日发布 <code>v3.0.0</code>，这个项目一共留下了 155 次提交。回头看，它已经不只是一个看板。它包含本地 Agent Skill、项目状态模型、五步工作流、离线导出、安装更新、加密分享、额度与支付、退款，以及一套面向不同 Agent 宿主的协作边界。</p>
+<p>这篇文章想完整记录三个问题：我为什么这样理解这个产品，商业模式为什么这样设计，以及从现在的结果看，这条路已经走到了哪里。</p>
+
+<p><em>图 1：v3.0.0 把目标、当前阶段、剩余任务和预计完成时间放在同一条阅读动线里。</em></p>
+            </div>
+            <figure class="list-entry-media"><p><img src="https://cdn.jsdelivr.net/gh/EthanYancey/imagesforblogs@main/images/gantt-dashboard-v3-overview.webp" alt="Gantt Dashboard v3.0.0 本地看板" decoding="async" loading="lazy"></p></figure>
+            
+              <a class="article-more-a list-entry-more" href="/2026/12/20/%E6%8A%8AAgent%E7%9A%84%E5%BF%99%E7%A2%8C%E5%8F%98%E6%88%90%E7%9C%8B%E5%BE%97%E8%A7%81%E7%9A%84%E8%BF%9B%E5%BA%A6/#more">more >></a>
+            
+          </div>
+        
+      
+
+      
+    </div>
+    <div class="article-info article-info-index">
+      
+      
+	<div class="article-tag tagcloud">
+		<i class="icon-price-tags icon"></i>
+		<ul class="article-tag-list">
+			 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color4">AI Agent</a>
+        		</li>
+      		 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color3">产品</a>
+        		</li>
+      		 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color5">项目复盘</a>
+        		</li>
+      		 
+        		<li class="article-tag-list-item">
+        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color1">Gantt Dashboard</a>
+        		</li>
+      		
+		</ul>
+	</div>
+
+      
+        <p class="article-more-link">
+          <a class="article-more-a" href="/2026/12/20/%E6%8A%8AAgent%E7%9A%84%E5%BF%99%E7%A2%8C%E5%8F%98%E6%88%90%E7%9C%8B%E5%BE%97%E8%A7%81%E7%9A%84%E8%BF%9B%E5%BA%A6/">展开全文 >></a>
+        </p>
+      
+
+      
+      <div class="clearfix"></div>
+    </div>
+  </div>
+</article>
+
+<aside class="wrap-side-operation">
+    <div class="mod-side-operation">
+        
+        <div class="jump-container" id="js-jump-container" style="display:none;">
+            <a href="javascript:void(0)" class="mod-side-operation__jump-to-top">
+                <i class="icon-font icon-back"></i>
+            </a>
+            <div id="js-jump-plan-container" class="jump-plan-container" style="top: -11px;">
+                <i class="icon-font icon-plane jump-plane"></i>
+            </div>
+        </div>
+        
+        
+    </div>
+</aside>
+
+
+
+
+
+  
+    
 <article id="post-十年以来，我重新给blog做了装修" class="article article-type-post  article-index article-has-media" itemscope itemprop="blogPost">
   <div class="article-inner">
     
@@ -753,94 +862,6 @@
 
 
   
-    
-<article id="post-公羊博弈论模型及三个推论" class="article article-type-post  article-index" itemscope itemprop="blogPost">
-  <div class="article-inner">
-    
-      <header class="article-header">
-        <div class="article-title-row">
-          
-  
-    <h2 itemprop="name">
-      <a class="article-title" href="/2021/11/21/%E5%85%AC%E7%BE%8A%E5%8D%9A%E5%BC%88%E8%AE%BA%E6%A8%A1%E5%9E%8B%E5%8F%8A%E4%B8%89%E4%B8%AA%E6%8E%A8%E8%AE%BA/">公羊博弈论模型及三个推论</a>
-    </h2>
-  
-
-
-          <div class="article-meta-group">
-            
-            <a href="/2021/11/21/%E5%85%AC%E7%BE%8A%E5%8D%9A%E5%BC%88%E8%AE%BA%E6%A8%A1%E5%9E%8B%E5%8F%8A%E4%B8%89%E4%B8%AA%E6%8E%A8%E8%AE%BA/" class="archive-article-date">
-  	<time datetime="2021-11-21T13:20:29.000Z" itemprop="datePublished"><i class="icon-calendar icon"></i>2021-11-21</time>
-</a>
-            
-            <div class="article-admin-meta">
-              <button class="site-admin-edit" type="button" data-site-admin-edit hidden data-slug="公羊博弈论模型及三个推论" aria-label="编辑文章：公羊博弈论模型及三个推论">编辑文章</button>
-            </div>
-          </div>
-        </div>
-      </header>
-    
-    <div class="article-entry" itemprop="articleBody">
-      
-        <p>公羊博弈论模型：当一只红羊和一只黑羊同时从独木桥的两端过独木桥，桥面只能同一时刻容纳一只羊通过，桥下是万丈深渊，如果两只羊都不让道，最后会因体力不支摔死。同归于尽还是某只羊放下身段让道，给双方都活下去的机会？</p>
-<p>由羊的幸福本性出发，如果红羊家财万贯生活美满，黑羊病魔缠身濒临死亡，谁会优先让道？</p>
-<p>幸福的一方会优先让道。</p>
-<p>由幸福让的逻辑可以得到三个推论：
-1、幸福感能降低斗争性
-2、为小事争执的人生活质量低
-3、展示自己的艰辛和不容易，别人更容易为你让路</p>
-
-      
-
-      
-    </div>
-    <div class="article-info article-info-index">
-      
-      
-	<div class="article-tag tagcloud">
-		<i class="icon-price-tags icon"></i>
-		<ul class="article-tag-list">
-			 
-        		<li class="article-tag-list-item">
-        			<a href="javascript:void(0)" class="js-tag article-tag-list-link color2">Essays</a>
-        		</li>
-      		
-		</ul>
-	</div>
-
-      
-        <p class="article-more-link">
-          <a class="article-more-a" href="/2021/11/21/%E5%85%AC%E7%BE%8A%E5%8D%9A%E5%BC%88%E8%AE%BA%E6%A8%A1%E5%9E%8B%E5%8F%8A%E4%B8%89%E4%B8%AA%E6%8E%A8%E8%AE%BA/">展开全文 >></a>
-        </p>
-      
-
-      
-      <div class="clearfix"></div>
-    </div>
-  </div>
-</article>
-
-<aside class="wrap-side-operation">
-    <div class="mod-side-operation">
-        
-        <div class="jump-container" id="js-jump-container" style="display:none;">
-            <a href="javascript:void(0)" class="mod-side-operation__jump-to-top">
-                <i class="icon-font icon-back"></i>
-            </a>
-            <div id="js-jump-plan-container" class="jump-plan-container" style="top: -11px;">
-                <i class="icon-font icon-plane jump-plane"></i>
-            </div>
-        </div>
-        
-        
-    </div>
-</aside>
-
-
-
-
-
-  
   
     <nav id="page-nav">
       <span class="page-number current">1</span><a class="page-number" href="/page/2/">2</a><a class="page-number" href="/page/3/">3</a><span class="space">&hellip;</span><a class="page-number" href="/page/9/">9</a><a class="extend next" rel="next" href="/page/2/">Next &raquo;</a>
@@ -982,6 +1003,8 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
         <div class="site-drawer-section-head"><h3 id="site-drawer-tags-title">标签云</h3><span>点击标签筛选</span></div>
         <div class="site-drawer-tag-cloud" id="site-drawer-tag-cloud">
           
+            <button type="button" class="site-drawer-tag" data-tag="产品" aria-pressed="false"><span>产品</span><b>1</b></button>
+          
             <button type="button" class="site-drawer-tag" data-tag="内存管理" aria-pressed="false"><span>内存管理</span><b>1</b></button>
           
             <button type="button" class="site-drawer-tag" data-tag="人脸识别" aria-pressed="false"><span>人脸识别</span><b>1</b></button>
@@ -990,9 +1013,13 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
           
             <button type="button" class="site-drawer-tag" data-tag="图床" aria-pressed="false"><span>图床</span><b>1</b></button>
           
+            <button type="button" class="site-drawer-tag" data-tag="项目复盘" aria-pressed="false"><span>项目复盘</span><b>1</b></button>
+          
             <button type="button" class="site-drawer-tag" data-tag="音乐播放器" aria-pressed="false"><span>音乐播放器</span><b>1</b></button>
           
             <button type="button" class="site-drawer-tag" data-tag="约束改变添加动画注意事项" aria-pressed="false"><span>约束改变添加动画注意事项</span><b>1</b></button>
+          
+            <button type="button" class="site-drawer-tag" data-tag="AI Agent" aria-pressed="false"><span>AI Agent</span><b>1</b></button>
           
             <button type="button" class="site-drawer-tag" data-tag="alloc()" aria-pressed="false"><span>alloc()</span><b>1</b></button>
           
@@ -1015,6 +1042,8 @@ return o(i(t),arguments.length<2?void 0:u(arguments[1]))}})},function(t,n,r){var
             <button type="button" class="site-drawer-tag" data-tag="form-data" aria-pressed="false"><span>form-data</span><b>1</b></button>
           
             <button type="button" class="site-drawer-tag" data-tag="free()" aria-pressed="false"><span>free()</span><b>1</b></button>
+          
+            <button type="button" class="site-drawer-tag" data-tag="Gantt Dashboard" aria-pressed="false"><span>Gantt Dashboard</span><b>1</b></button>
           
             <button type="button" class="site-drawer-tag" data-tag="Hexo+Yilia" aria-pressed="false"><span>Hexo+Yilia</span><b>1</b></button>
           
